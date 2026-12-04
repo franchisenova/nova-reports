@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franchise Nova — Syreeta Rios · Intake Analysis (Internal)</title><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--black:#000;--ink:#15131f;--white:#fff;--indigo:#282560;--eggplant:#452e80;--purple:#664ca9;--cyan:#00aeef;--moon:#e1e3ee;--line:#d2d4e4;--accent:var(--purple);--accent-rgb:102,76,169;--display:'Montserrat','Neutraface Display Titling',system-ui,sans-serif;--body:'Lato',system-ui,sans-serif;}
+body.cls-supernova{--accent:var(--cyan);--accent-rgb:0,174,239;}
+body.cls-nova{--accent:var(--purple);--accent-rgb:102,76,169;}
+body.cls-nebula{--accent:var(--eggplant);--accent-rgb:69,46,128;}
+*{box-sizing:border-box;} html,body{margin:0;padding:0;}
+body{font-family:var(--body);color:var(--ink);background:var(--moon);line-height:1.5;-webkit-font-smoothing:antialiased;}
+.page{max-width:880px;margin:28px auto;background:var(--white);box-shadow:0 12px 50px rgba(20,19,31,0.18);overflow:hidden;}
+.cosmos{position:relative;color:var(--white);padding:34px 40px 30px;background:radial-gradient(1px 1px at 18% 30%,#fff,transparent),radial-gradient(1px 1px at 33% 70%,#fff,transparent),radial-gradient(1px 1px at 52% 22%,#cfd6ff,transparent),radial-gradient(1px 1px at 67% 58%,#fff,transparent),radial-gradient(1px 1px at 80% 35%,#fff,transparent),radial-gradient(1.4px 1.4px at 88% 76%,#e9d8ff,transparent),radial-gradient(1px 1px at 12% 82%,#fff,transparent),radial-gradient(1200px 380px at 78% 8%,rgba(var(--accent-rgb),0.42),transparent 60%),radial-gradient(900px 420px at 8% 110%,rgba(40,37,96,0.65),transparent 60%),linear-gradient(160deg,#05040a 0%,#0d0a1c 55%,#161033 100%);}
+.cosmos.p2{border-top:4px solid var(--cyan);}
+.logo-line{font-family:var(--display);font-weight:900;font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,0.4);margin:0 0 12px;}
+.eyebrow{font-family:var(--display);font-weight:700;letter-spacing:.32em;font-size:11px;text-transform:uppercase;color:var(--cyan);margin:0 0 18px;}
+.mark{position:absolute;top:30px;right:40px;font-family:var(--display);font-weight:800;line-height:.86;font-size:20px;text-align:right;color:#fff;} .mark span{display:block;}
+.cand-name{font-family:var(--display);font-weight:900;font-size:40px;line-height:1.02;margin:0 0 6px;letter-spacing:-.01em;}
+.cand-meta{font-size:13px;color:#b9b6d6;margin:0 0 14px;font-weight:700;} .cand-meta b{color:var(--moon);}
+.internal-flag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffb3c8;border:1px solid rgba(255,179,200,.5);border-radius:999px;padding:3px 11px;margin:0 0 16px;}
+.snapshot{font-size:15.5px;color:#e7e6f4;max-width:62ch;margin:0;font-style:italic;}
+.verdict{display:flex;align-items:center;gap:26px;padding:26px 40px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(var(--accent-rgb),0.12),transparent 70%);}
+.badge{flex:0 0 auto;width:108px;height:108px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,var(--accent) 0%,var(--eggplant) 48%,var(--indigo) 80%,#0c0a1c 100%);box-shadow:0 0 0 6px rgba(var(--accent-rgb),0.16),0 0 38px 4px rgba(var(--accent-rgb),0.55);}
+.badge::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:.8;background:radial-gradient(1px 1px at 30% 35%,#fff,transparent),radial-gradient(1px 1px at 68% 60%,#fff,transparent);}
+.badge b{font-family:var(--display);font-weight:900;font-size:15px;color:#fff;z-index:1;}
+.verdict-text h2{font-family:var(--display);font-weight:900;font-size:27px;margin:0 0 2px;color:var(--ink);}
+.verdict-text .accentline{color:var(--accent);}
+.verdict-text p{margin:2px 0 0;font-size:14px;color:#4a4860;max-width:48ch;}
+.conf{margin-top:8px;display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 11px;}
+section{padding:24px 40px;border-bottom:1px solid var(--line);}
+.sec-label{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--eggplant);margin:0 0 16px;}
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;}
+.axis-block{display:flex;gap:22px;align-items:flex-start;}
+.score-ring{flex:0 0 auto;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--pct,0)*1%),var(--line) 0);display:flex;align-items:center;justify-content:center;}
+.score-ring .inner{width:74px;height:74px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-ring .num{font-family:var(--display);font-weight:900;font-size:26px;color:var(--ink);line-height:1;}
+.score-ring .den{font-size:10px;color:#8a88a0;letter-spacing:.08em;margin-top:2px;}
+.axis-copy .lift-label{font-family:var(--display);font-weight:800;font-size:13px;color:var(--ink);margin:0 0 6px;}
+.lift-pills{display:flex;gap:6px;margin:0 0 8px;}
+.lift-pills .pill{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--moon);color:#6c6a85;}
+.lift-pills .pill.on{background:var(--eggplant);color:#fff;}
+.axis-copy .note{font-size:12.5px;color:#5a5872;margin:0;}
+.matrix{display:grid;grid-template-columns:74px repeat(3,1fr);grid-template-rows:auto repeat(3,40px);gap:4px;font-size:10px;}
+.matrix .col-h{font-weight:700;text-transform:uppercase;color:#7a7891;text-align:center;align-self:end;padding-bottom:3px;}
+.matrix .row-h{font-weight:700;text-transform:uppercase;color:#7a7891;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;}
+.matrix .cell{border-radius:5px;position:relative;}
+.cell.nebula{background:rgba(69,46,128,0.16);} .cell.nova{background:rgba(102,76,169,0.22);} .cell.supernova{background:rgba(0,174,239,0.20);}
+.cell .tag{position:absolute;top:4px;left:6px;font-size:8px;font-weight:700;color:#5b5876;text-transform:uppercase;}
+.cell.here{outline:2px solid var(--accent);}
+.cell .dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(var(--accent-rgb),0.25),0 0 14px var(--accent);top:50%;left:50%;transform:translate(-50%,-50%);}
+.axis-foot{font-size:11px;color:#8a88a0;text-align:center;margin-top:8px;}
+.dim{margin-bottom:13px;} .dim .row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;}
+.dim .row b{color:var(--ink);} .dim .row span{color:#7a7891;font-family:var(--display);font-weight:700;font-size:12px;}
+.bar{height:7px;background:var(--moon);border-radius:999px;overflow:hidden;} .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--eggplant),var(--accent));border-radius:999px;}
+.dim small{display:block;font-size:11.5px;color:#6c6a85;margin-top:5px;}
+.rubric-note{font-size:11px;color:#8a88a0;margin:-6px 0 14px;}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.quad{border:1px solid var(--line);border-radius:9px;padding:14px 16px;}
+.quad h4{font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 9px;}
+.quad.s{background:#eaf6ef;border-color:#cfe8da;} .quad.s h4{color:#1a7a4a;}
+.quad.d{background:#f3f0fb;} .quad.d h4{color:var(--purple);}
+.quad.o{background:#f0eefa;} .quad.o h4{color:var(--eggplant);}
+.quad.r{background:#fff4f7;border-color:#f1d3de;} .quad.r h4{color:#b1456b;}
+.quad ul{margin:0;padding-left:16px;} .quad li{font-size:12.5px;margin-bottom:6px;color:#3c3a52;}
+.ifa{background:linear-gradient(90deg,rgba(102,76,169,0.10),transparent 82%);border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:0 9px 9px 0;padding:16px 18px;}
+.ifa .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.ifa .fitpill{font-family:var(--display);font-weight:800;font-size:11px;padding:5px 12px;border-radius:999px;background:var(--eggplant);color:#fff;letter-spacing:.04em;}
+.ifa .offer{font-weight:700;font-size:13.5px;color:var(--ink);}
+.ifa .lv{display:grid;grid-template-columns:78px 1fr;gap:6px 14px;margin-bottom:10px;}
+.ifa .lv .l{font-family:var(--display);font-weight:700;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#8a88a0;padding-top:2px;}
+.ifa .lv .v{font-size:12.5px;color:#3c3a52;}
+.ifa .lv .v ul{margin:0;padding-left:16px;} .ifa .lv .v li{margin-bottom:4px;}
+.ifa .opt{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a88a0;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;}
+.ifa .oncall{background:#fff;border:1px dashed #b6b3cf;border-radius:7px;padding:10px 13px;font-style:italic;font-size:12.5px;color:#3c3a52;margin:6px 0 8px;}
+.ifa .foot{font-size:10.5px;color:#8a88a0;margin:0;}
+.pathway{background:linear-gradient(135deg,#0d0a1c,#1a1340);color:#eceaf8;border-radius:10px;padding:20px 22px;}
+.pathway .sec-label{color:var(--cyan);} .pathway .route{font-family:var(--display);font-weight:800;font-size:17px;margin:0 0 4px;color:#fff;}
+.pathway .backup{font-size:12.5px;color:#b9b6d6;margin:0 0 12px;} .pathway p{font-size:13px;color:#d8d6ec;margin:0;}
+ol.roadmap{margin:0;padding-left:20px;} ol.roadmap li{font-size:13px;margin-bottom:8px;color:#3c3a52;} ol.roadmap li b{color:var(--ink);}
+.expect{background:linear-gradient(90deg,rgba(69,46,128,0.10),transparent 82%);border:1px solid var(--line);border-left:3px solid var(--eggplant);border-radius:0 9px 9px 0;padding:16px 18px;}
+.expect .erow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:11px;}
+.expect .chip{font-family:var(--display);font-weight:800;font-size:12px;padding:6px 13px;border-radius:999px;}
+.expect .chip.exp{background:var(--moon);color:#5b5876;} .expect .chip.real{background:var(--eggplant);color:#fff;}
+.expect .arrow{font-size:16px;color:var(--eggplant);font-weight:800;}
+.expect p{margin:0 0 7px;font-size:12.5px;color:#3c3a52;} .expect p:last-child{margin:0;color:#5a5872;}
+.expect p b{color:var(--eggplant);font-family:var(--display);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-right:4px;}
+.action{background:rgba(var(--accent-rgb),0.12);border-left:3px solid var(--accent);padding:14px 18px;border-radius:0 8px 8px 0;font-size:14px;margin-bottom:16px;}
+.action b{font-family:var(--display);}
+.qs{margin:0;padding-left:18px;} .qs li{font-size:13px;margin-bottom:6px;color:#3c3a52;}
+.gaps{display:flex;flex-wrap:wrap;gap:8px;} .gaps .g{font-size:11.5px;background:#fff;border:1px dashed #b1456b;color:#8a3554;border-radius:6px;padding:5px 10px;}
+.bg-box{font-size:13px;color:#3c3a52;background:#f7f7fb;border:1px solid var(--line);border-radius:9px;padding:14px 16px;}
+.bg-box .traits{margin-top:8px;font-size:11.5px;color:#6c6a85;}
+.thesis{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.tcard{border:1px solid var(--line);border-radius:9px;padding:13px 15px;background:#fff;}
+.tcard h5{font-family:var(--display);font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin:0 0 6px;}
+.tcard p{margin:0;font-size:13px;color:#3c3a52;}
+.kv{display:grid;grid-template-columns:200px 1fr;gap:8px 16px;font-size:13px;}
+.kv .k{font-family:var(--display);font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8a88a0;padding-top:2px;}
+.kv .v{color:#3c3a52;}
+.capgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.capcell{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fafafe;}
+.capcell .k{font-family:var(--display);font-weight:700;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#8a88a0;margin-bottom:4px;}
+.capcell .v{font-family:var(--display);font-weight:800;font-size:14px;color:var(--ink);line-height:1.25;}
+.callout{background:#fdf5e6;border:1px solid #f1dcb4;border-left:3px solid #b86e00;border-radius:0 9px 9px 0;padding:14px 18px;}
+.callout h5{font-family:var(--display);font-weight:800;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7a4800;margin:0 0 8px;}
+.callout ul{margin:0 0 8px;padding-left:18px;} .callout li{font-size:12.5px;color:#4a3a1c;margin-bottom:4px;}
+.callout p{font-size:12px;color:#6a5530;margin:0;}
+footer{padding:18px 40px 26px;background:var(--ink);color:#9a98b4;font-size:11px;}
+footer .legend{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px;} footer .legend span{display:flex;align-items:center;gap:7px;color:#cbc9e0;font-weight:700;} footer .legend i{width:11px;height:11px;border-radius:50%;display:inline-block;}
+footer .leg-sn{background:var(--cyan);} footer .leg-n{background:var(--purple);} footer .leg-neb{background:var(--eggplant);} footer p{margin:0;line-height:1.55;}
+@media print{body{background:#fff;} .page{box-shadow:none;margin:0;max-width:none;page-break-after:always;} .cosmos,.pathway,.sat,.ls-card-bottom,.rank-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+@media (max-width:720px){.two-col,.swot,.thesis{grid-template-columns:1fr;} .capgrid{grid-template-columns:1fr 1fr;} .kv{grid-template-columns:1fr;} .mark{position:static;text-align:left;margin-bottom:14px;} section{padding:20px;} .cosmos{padding:26px 20px;}}
+
+.ls-grid{display:flex;flex-direction:column;gap:14px;}
+.ls-card{border:1px solid #e8eaf0;border-radius:9px;overflow:hidden;background:#fafafa;}
+.rank-bar{background:#282560;padding:6px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.rank-bar.r1{background:#452e80;}
+.rank-num{font-family:'Montserrat',sans-serif;font-weight:900;font-size:11px;color:#fff;white-space:nowrap;}
+.rank-note{font-size:10.5px;color:rgba(255,255,255,0.72);text-align:right;}
+.sat{display:flex;align-items:center;gap:10px;padding:7px 18px;font-size:11.5px;border-bottom:1px solid #e8eaf0;}
+.sat b{font-family:'Montserrat',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+.sat.low{background:#eaf6ef;color:#1a5c3a;} .sat.low b{background:#1a7a4a;color:#fff;}
+.sat.moderate{background:#fdf5e6;color:#7a4800;} .sat.moderate b{background:#b86e00;color:#fff;}
+.sat.high{background:#fff0f4;color:#8a3554;} .sat.high b{background:#b1456b;color:#fff;}
+.ls-card-top{padding:13px 16px 11px;border-bottom:1px solid #e8eaf0;}
+.ls-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;}
+.ls-name{font-family:'Montserrat',sans-serif;font-weight:800;font-size:13.5px;color:#15131f;}
+.ls-cat{font-family:'Montserrat',sans-serif;font-weight:700;font-size:8px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;}
+.ls-health{background:rgba(69,46,128,0.1);color:#452e80;}
+.ls-edu{background:rgba(184,110,0,0.12);color:#7a4800;}
+.ls-home{background:rgba(0,174,239,0.1);color:#00709a;}
+.ls-hosp{background:rgba(26,122,74,0.1);color:#1a7a4a;}
+.ls-why{font-size:12.5px;color:#444;line-height:1.55;margin:0;}
+.ls-card-bottom{padding:10px 16px;background:#f0eefa;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;}
+.ls-stat{display:flex;flex-direction:column;gap:2px;}
+.ls-stat-label{font-family:'Montserrat',sans-serif;font-weight:700;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#888;}
+.ls-stat-val{font-size:12px;color:#15131f;font-weight:700;line-height:1.3;}
+.ls-stat-val.good{color:#1a7a4a;} .ls-stat-val.warn{color:#b86e00;} .ls-stat-val.note{color:#452e80;}
+.ls-tags{padding:9px 16px 6px;display:flex;flex-wrap:wrap;gap:6px;}
+.ls-tag{font-size:10.5px;color:#555;background:#eeedf8;border-radius:5px;padding:3px 9px;font-family:'Montserrat',sans-serif;font-weight:700;}
+.ls-tag.sba{color:#1a7a4a;background:#eaf6ef;} .ls-tag.geo{color:#00709a;background:#e8f7fd;}
+.ls-tag.recur{color:#452e80;background:#ede9fa;} .ls-tag.warn{color:#b86e00;background:#fdf5e6;}
+.ls-link{padding:4px 16px 12px;font-size:12px;} .ls-link a{color:#452e80;font-weight:700;text-decoration:none;} .ls-link a:hover{text-decoration:underline;}
+.fn-note{margin:0 16px 14px;padding:10px 13px;background:#fff;border:1px dashed #b1456b;border-radius:7px;font-size:11.5px;color:#5a3344;}
+.fn-note b{font-family:'Montserrat',sans-serif;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#b1456b;margin-right:4px;}
+.acq-card .rank-bar{background:#1a1340;}
+.acq-src{font-size:11px;color:#777;}
+.where{background:#f5f5fa;border:1px solid #e8eaf0;border-radius:9px;padding:14px 18px;font-size:12.5px;color:#444;}
+.where ul{margin:6px 0 0;padding-left:18px;} .where li{margin-bottom:4px;}
+@media (max-width:640px){.ls-card-bottom{grid-template-columns:1fr 1fr;}}
+
+.gloss{font-size:12.5px;color:#444;line-height:1.6;background:#f5f5fa;border-left:3px solid #00aeef;border-radius:0 7px 7px 0;padding:14px 18px;margin-top:12px;}
+.gloss p{margin:0 0 9px;} .gloss p:last-child{margin:0;}
+.gloss strong{color:#15131f;}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;font-weight:700;}
+.lg.low{color:#1a7a4a;} .lg.moderate{color:#b86e00;} .lg.high{color:#b1456b;}
+</style></head>
+<body class="cls-nebula">
+<div class="page">
+<header class="cosmos">
+<div class="mark"><span>BLK</span><span>GRVTY</span></div>
+<p class="logo-line">BLK GRVTY &nbsp;/&nbsp; FRANCHISE NOVA</p>
+<p class="eyebrow">Candidate Readiness &middot; Internal Analysis</p>
+<h1 class="cand-name">Syreeta Rios</h1>
+<p class="cand-meta">Georgetown, TX &nbsp;&middot;&nbsp; <b>Founder</b> &nbsp;&middot;&nbsp; Timeframe: 2+ years (just exploring) &nbsp;&middot;&nbsp; Home Services &nbsp;&middot;&nbsp; Health, Wellness &amp; Fitness</p>
+<span class="internal-flag">For internal FN use only — do not share with candidate</span>
+<p class="snapshot">Twenty-year PMP and multi-venture founder exploring a single semi-absentee unit as a generational-wealth play. Readiness is solid; the capital and credit picture sets the pace.</p>
+</header>
+<div class="verdict">
+<div class="badge"><b>NOVA</b></div>
+<div class="verdict-text"><h2>Classification: <span class="accentline">Nebula</span></h2><p>Strong entrepreneurial instincts and a clear why — capital and credit need real runway before ownership is realistic.</p><span class="conf">Confidence &middot; Medium</span></div>
+</div>
+<section><p class="sec-label">The Two-Axis Read</p>
+<div class="two-col">
+<div><div class="axis-block">
+<div class="score-ring" data-score="58"><div class="inner"><span class="num">58</span><span class="den">/ 100</span></div></div>
+<div class="axis-copy"><p class="lift-label">Readiness &amp; Potential</p>
+<p class="lift-label" style="color:var(--eggplant);margin-top:14px;">FN Lift Required</p>
+<div class="lift-pills" data-lift="High"><span class="pill">Low</span><span class="pill">Moderate</span><span class="pill">High</span></div>
+<p class="note">Binding constraint: <b>Capital</b> — liquid &lt;$25K, credit &lt;640 and $8K+/month in obligations. Readiness itself is close to the Nova line.</p></div>
+</div></div>
+<div>
+<div class="matrix" data-readiness="Emerging" data-lift="High">
+<div class="corner"></div><div class="col-h">Emerging</div><div class="col-h">Developing</div><div class="col-h">Strong</div>
+<div class="row-h">High</div><div class="cell nebula"><span class="tag">Nebula</span></div><div class="cell nova"><span class="tag">Nova</span></div><div class="cell nova"><span class="tag">Nova</span></div>
+<div class="row-h">Moderate</div><div class="cell nebula"><span class="tag">Nebula</span></div><div class="cell nova"><span class="tag">Nova</span></div><div class="cell nova"><span class="tag">Nova</span></div>
+<div class="row-h">Low</div><div class="cell nebula"><span class="tag">Nebula</span></div><div class="cell nova"><span class="tag">Nova</span></div><div class="cell supernova"><span class="tag">Super</span></div>
+</div>
+<p class="axis-foot">Readiness &rarr; &nbsp;&middot;&nbsp; FN Lift &uarr;</p>
+</div></div></section>
+<section><p class="sec-label">Readiness Dimensions <span style="color:#a9a7c0;font-weight:700;">(capital-free)</span></p>
+<p class="rubric-note">Rubric raw score 52 / 90, scaled to 58 / 100 for the Nova Score.</p>
+<div class="dim"><div class="row"><b>Operator Readiness &amp; Capability</b><span>21 / 32</span></div><div class="bar"><i data-score="21" data-max="32"></i></div><small>20 years of PMP-level project work plus running her own fashion business and consultancy — real process discipline. Solo operator (no team), self-rated sales 'Adequate,' and no disclosed P&L figures keep this off the top band.</small></div><div class="dim"><div class="row"><b>Vision, Motivation &amp; Commitment</b><span>12 / 27</span></div><div class="bar"><i data-score="12" data-max="27"></i></div><small>Clear wealth motive ('generational wealth,' 'multi-millionaire'), but a 2+ year exploring timeline, a single-unit target, and no articulated reason for franchise vs. independent hold this down.</small></div><div class="dim"><div class="row"><b>Sector &amp; Multi-Unit Fit</b><span>9 / 18</span></div><div class="bar"><i data-score="9" data-max="18"></i></div><small>Both selected sectors are core FN verticals and her rationale is well reasoned. Most systems she has researched are food/QSR (outside FN), and one unit with a semi-absentee plan limits multi-unit fit.</small></div><div class="dim"><div class="row"><b>Coachability &amp; Ecosystem Fit</b><span>10 / 13</span></div><div class="bar"><i data-score="10" data-max="13"></i></div><small>Thoughtful, engaged responses. Innovative (5) outweighs Conventional (3) — a builder who may want to customize; Vision vs. Autonomy 4 suggests she'll follow a system she believes in.</small></div></section>
+<section><p class="sec-label">SWOT</p><div class="swot">
+<div class="quad s"><h4>Strengths</h4><ul><li>20 years PMP — scoping, timelines, delivery discipline</li><li>Has founded and run businesses (fashion, consulting, media)</li><li>Own content/podcast platform — a ready local-marketing channel</li><li>Clear wealth motive and well-reasoned sector choices</li></ul></div>
+<div class="quad d"><h4>Development Areas</h4><ul><li>Credit &lt;640 and liquid &lt;$25K</li><li>No team-management experience (solo operator)</li><li>Single-unit plan vs. multi-millionaire goal</li><li>Payback expectations well ahead of public data</li></ul></div>
+<div class="quad o"><h4>What FN Can Unlock</h4><ul><li>Credit + monthly-obligations roadmap toward SBA readiness</li><li>Capital stack built on real estate equity (once quantified)</li><li>Focus list inside FN verticals; redirect from food concepts</li><li>Manager-hiring playbook for semi-absentee ownership</li></ul></div>
+<div class="quad r"><h4>Risks to Watch</h4><ul><li>Expectation gap: 'pays back in under a year' vs. 2.8–11.7 yrs on her list</li><li>Attention split across several existing ventures</li><li>Georgetown is saturated for most established brands</li><li>Semi-absentee single unit with no cash cushion</li></ul></div>
+</div></section>
+<section><p class="sec-label">IFA Education Fit</p>
+<div class="ifa">
+<div class="top"><span class="fitpill">Free Options First</span><span class="offer">IFA Franchise Ascension Initiative (if a class is open) + IFA free online franchise education classes</span></div>
+<div class="lv"><div class="l">Offerings</div><div class="v"><ul><li><b>IFA Franchise Ascension Initiative</b> — Free six-month accelerator for prospective franchisees — education, mentorship and IFA events. If a class is open; Nova Guide confirms timing.</li><li><b>IFA free online franchise education classes</b> — Free classes for early-stage candidates on how franchising works.</li></ul></div>
+<div class="l">Why</div><div class="v"><ul><li>Classification is Nebula and her timeline is '2+ years (just exploring)' — a learning stage, not a buying stage.</li><li>Liquid capital is under $25K; every dollar matters more in the capital stack than in course fees.</li><li>Systems she has researched are mostly food/QSR concepts outside FN verticals — free classes build franchise-model fluency before she narrows down.</li></ul></div>
+<div class="l">When</div><div class="v">Now, during the runway. Revisit paid Bootcamp modules only when the timeline firms up.</div></div>
+<div class="oncall">On the call: “While you're building toward ownership, IFA has free programs that walk you through how franchising works — a good thing to start now so you're ready when the timing is right.”</div>
+<p class="foot">Internal only. For current IFA prices and cohort dates, see the IFA Offerings tab in the IFA Education × Franchise Nova Pipeline sheet.</p>
+</div></section>
+<section><div class="two-col">
+<div class="pathway"><p class="sec-label">Recommended Capital Pathway</p><p class="route">Credit Rebuild &amp; Debt Reduction → Real Estate Equity + SBA 7(a)</p><p class="backup">Backup: Lower-cost home-based concept + CDFI / community lending</p><p>Credit below 640 and $8K+ in monthly obligations rule out most SBA lending today. Real estate equity is the likeliest injection source, but the amount and access (HELOC / cash-out) are unknown. A 12–18 month runway to 700+ credit and lower obligations opens SBA 7(a) on a sub-$200K home-services concept.</p></div>
+<div><p class="sec-label">Path to Ownership</p><ol class="roadmap"><li><b>Discovery call:</b> reset payback expectations; confirm sector focus and one-unit vs. multi-unit intent</li><li><b>Credit &amp; obligations plan:</b> targeted steps toward 700+ and lower monthly debt load</li><li><b>Capital mapping:</b> document real estate equity and how it can be accessed</li><li><b>Revisit &amp; shortlist:</b> re-score in 6 months; narrow to 2–3 systems from the landscape</li></ol></div>
+</div></section>
+<section><p class="sec-label">Expectations Check</p>
+<div class="expect"><div class="erow"><span class="chip exp">Expects: Payback &lt;1 yr · multi-millionaire in 3–5 yrs</span><span class="arrow">&rarr;</span><span class="chip real">Realistic: Payback ~3–12 yrs · ownership 2028+</span></div>
+<p><b>Why</b> She cites top home-service concepts paying back in under a year; public estimates for systems on her list run 2.8–11.7 years. One debt-financed, semi-absentee unit will not produce multi-million wealth in 3–5 years — that takes multiple units, which takes capital she doesn't have yet.</p><p><b>On the call</b> “Let's look at what the public numbers say about payback, then map how one unit becomes several — that's where the wealth you're describing actually gets built.”</p></div></section>
+<section><p class="sec-label">Recommended Next Action</p>
+<div class="action"><b>Book a discovery call to reset payback and timeline expectations, send the Getting Franchise-Ready prep guide, and start a credit + capital-mapping runway. Re-score in 6 months.</b></div>
+<p class="sec-label" style="margin-top:4px;">Priority Discovery-Call Questions</p>
+<ul class="qs"><li>How much real estate equity do you have, and can you access it (HELOC / cash-out refi)?</li><li>What makes up the $8K+ in monthly obligations, and which are reducible?</li><li>Who would run the location day to day while you run your other businesses?</li></ul></section>
+<section style="border-bottom:none;"><p class="sec-label">Data Gaps to Resolve</p>
+<div class="gaps"><span class="g">Real estate equity amount &amp; access</span><span class="g">Composition of $8K+/mo obligations</span><span class="g">Credit drivers &amp; plan</span><span class="g">Revenue / P&amp;L of current businesses</span><span class="g">Who would manage the unit</span><span class="g">Legal name for documents (Rios vs. 'Dr. Syreeta Bond' brand/email)</span><span class="g">One unit — or the first of several?</span></div></section>
+<footer><div class="legend"><span><i class="leg-sn"></i>SuperNova &mdash; ready, move fast</span><span><i class="leg-n"></i>Nova &mdash; strong potential, real FN lift</span><span><i class="leg-neb"></i>Nebula &mdash; not yet, door stays open</span></div>
+<p>Generated by the Franchise Nova intake system &middot; A BLK GRVTY initiative. Bands reflect operational posture, not candidate worth.</p></footer>
+</div>
+
+<div class="page">
+<header class="cosmos p2">
+<p class="logo-line">BLK GRVTY &nbsp;/&nbsp; FRANCHISE NOVA</p>
+<p class="eyebrow">Discovery Day Prep &middot; Internal</p>
+<h1 class="cand-name" style="font-size:32px;">Syreeta Rios</h1>
+<p class="cand-meta">syreetabond7@gmail.com &nbsp;&middot;&nbsp; Target: Georgetown, TX · Austin, TX &nbsp;&middot;&nbsp; 1 unit(s)</p>
+<span class="internal-flag">For internal FN use only — do not share with candidate</span>
+</header>
+<section><p class="sec-label">Professional Background</p><div class="bg-box">Founder. 20 years PMP, author, fashion business owner, consultant, podcaster, content creator, AI generalist and builder (site: drsyreetabond.com). Solo / self-employed; 10+ years' experience; has operated a business. Self-rated executive-level sales: Adequate. Heard about FN at an industry event (AfroTech 2026 campaign).<div class="traits">Self-assessment: Results-driven 5 · Innovative 5 · Conventional 3 · Vision vs. Autonomy 4 · Problem-solving 4 · Creative vs. Operator 4</div></div></section>
+<section><p class="sec-label">Investment Thesis</p><div class="thesis"><div class="tcard"><h5>Why franchise ownership</h5><p>“To add another income stream and create generational wealth for my family.”</p></div><div class="tcard"><h5>Success in 3–5 years</h5><p>“Multi-millionaire.” Also: “looking for the lowest investment with the biggest returns.”</p></div><div class="tcard"><h5>Day-to-day involvement</h5><p>Semi-absentee with a manager.</p></div><div class="tcard"><h5>Capital thinking</h5><p>SBA loan + real estate equity. Monthly obligations over $8,000; no bankruptcy/litigation in last 7 years.</p></div></div></section>
+<section><p class="sec-label">Franchise Research &amp; Geography</p><div class="kv"><div class="k">Systems already researched</div><div class="v">Tropical Smoothie Cafe, Playa Bowls, Clean Juice, Smoothie King (food/QSR — outside FN verticals) and Restore Hyper Wellness (in vertical, but saturated in her area).</div><div class="k">Target geography &amp; units</div><div class="v">Georgetown, TX and Austin, TX · 1 unit</div><div class="k">Brand stage · Seasonality</div><div class="v">Open to Both · Year-Round Operation</div><div class="k">Existing franchise ownership</div><div class="v">None (N/A)</div><div class="k">Acquisition interest</div><div class="v">No — acquisition section not run</div></div></section>
+<section><p class="sec-label">Capital Profile</p><div class="capgrid"><div class="capcell"><div class="k">Liquid Capital</div><div class="v">&lt;$25K</div></div><div class="capcell"><div class="k">Net Worth</div><div class="v">&lt;$250K</div></div><div class="capcell"><div class="k">Credit Range</div><div class="v">&lt;640</div></div><div class="capcell"><div class="k">SBA Potential</div><div class="v">Low today — credit and monthly obligations first</div></div><div class="capcell"><div class="k">Ownership Model</div><div class="v">Semi-Absentee w/ Manager</div></div><div class="capcell"><div class="k">Total Accessible Capital</div><div class="v">&lt;$25K liquid + real estate equity (amount unknown)</div></div></div></section>
+<section><p class="sec-label">Suggested Discovery Call Questions</p><ol class="roadmap"><li>How much real estate equity do you have, and can you access it (HELOC / cash-out refi)?</li><li>What makes up the $8K+ in monthly obligations, and which are reducible?</li><li>What's behind the credit score, and is there a plan in motion to raise it?</li><li>Who would run the location day to day while you run your other ventures?</li><li>The smoothie and juice concepts — what draws you there, and are you open to focusing on Home Services or Health &amp; Wellness?</li><li>'Multi-millionaire' — what number and timeline do you have in mind, and is one unit the plan or the start?</li></ol></section>
+<section><p class="sec-label">Franchise Landscape — Internal Version</p>
+<div class="callout"><h5>Saturation &amp; Exclusion Callout</h5><ul><li><b>Restore Hyper Wellness</b> — Saturated — Round Rock and Cedar Park studios serve Georgetown; 9+ Austin studios. (Candidate researched this one.)</li><li><b>Stretch Zone</b> — Saturated — Georgetown studio on Williams Dr plus Round Rock.</li><li><b>The Joint Chiropractic</b> — Saturated — two Georgetown clinics.</li><li><b>HOTWORX</b> — Saturated — Georgetown studio opening on RM 2338.</li><li><b>Hand &amp; Stone</b> — Saturated — existing Georgetown spa.</li><li><b>The Cleaning Authority</b> — Saturated — Round Rock office serves Georgetown ZIPs (78626/78628/78633).</li><li><b>Two Maids · The Maids</b> — Saturated — both serve Georgetown from Round Rock / NW Austin.</li><li><b>Fish Window Cleaning</b> — Saturated — Austin franchise serves Georgetown.</li><li><b>Dryer Vent Wizard</b> — Saturated — Central Texas franchise serves Georgetown.</li><li><b>PuroClean</b> — Saturated — NW Austin, Round Rock and Hutto offices serve Georgetown.</li><li><b>Tropical Smoothie Cafe · Playa Bowls · Clean Juice · Smoothie King</b> — Outside FN verticals (food/QSR) — not eligible for the landscape.</li></ul><p>No existing-ownership exclusions (candidate owns no franchise). Georgetown is one of the most franchise-dense suburbs we've screened; every system below should be territory-checked with the franchisor before a discovery call.</p></div>
+
+<div class="gloss">
+  <p><strong>Est. Investment</strong> = total cost to open one location (franchise fee + build-out + equipment + working capital) — not what you earn.</p>
+  <p><strong>B2C</strong> = your customers are individual consumers. <strong>B2B</strong> = your customers are other businesses.</p>
+  <p><strong>Territory Protection</strong> — Most franchise agreements grant a 'protected' or 'exclusive' territory. In plain terms: this stops the franchisor from opening another location of the same brand near you. It does not stop a different brand, or an independent business, from opening nearby — no franchise agreement can do that. Some agreements also carve out exceptions even within your territory (online sales, national accounts, other brands under the same parent company). We've noted what's publicly known for each system below; always confirm the exact terms with the franchisor.</p>
+  <p><strong>Market Saturation</strong> — A measure of how crowded a market already is, and how much of the local customer base a new location would need to capture just to break even. It matters most for businesses people visit out of habit or convenience — too many similar options nearby make it hard for any one location to stand out. It matters far less for businesses where customers are referred through an event, like an insurance claim after storm damage.</p>
+  <p class="legend-row"><span class="lg low">&#9679; Low — demand isn't driven by nearby competition</span><span class="lg moderate">&#9679; Moderate — some competitive pressure, but manageable</span><span class="lg high">&#9679; High — a crowded, competitive category; go in with eyes open</span></p>
+  <p><strong>Revenue Type</strong> — Whether a location earns from the same customers coming back (recurring) or from a steady stream of new, one-time jobs (one-time/project). Recurring sounds better on paper, but it isn't automatically the safer bet — it often comes with more upfront equipment and real estate, which takes longer to earn back.</p>
+  <p><strong>Payback Period</strong> — How long it typically takes an owner to earn back their total investment, based on public estimates from each system's own disclosed costs and earnings. This is different from break-even, which is when a location starts turning a monthly profit — a location can be profitable month-to-month within a year and still take five more years to pay back what it cost to open. We've included public payback estimates below because they're one of the clearest ways to compare systems apples-to-apples.</p>
+</div>
+
+<div class="ls-grid" style="margin-top:16px;">
+<div class="ls-card">
+  <div class="rank-bar r1"><span class="rank-num">RANK 1</span><span class="rank-note">Lowest cost to open and fastest public payback on this list</span></div>
+  <div class="sat moderate"><b>Moderate saturation risk</b><span>Exterior cleaning has low barriers to entry, but demand comes from scheduled service, not foot traffic.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Men In Kilts Window Cleaning</div><span class="ls-cat ls-home">Home Services</span></div>
+    <p class="ls-why"><strong>B2C · Recurring exterior cleaning.</strong> Window, gutter, house-washing and pressure-washing services for homes and businesses, run from a home office with service vehicles. It's the lowest-cost system here, and the brand has been recruiting owners in Austin with no Austin-area location found in public listings. Watch for: it's an owner-operator model (not designed to run part-time), and public unit counts vary by source — ask about recent openings and closures.</p><p class="ls-why" style="margin-top:7px;"><strong style="color:#452e80;">Why it fits Syreeta:</strong> Only system within reach of her capital profile in a 2-year window, and the shortest public payback. Conflicts with her semi-absentee preference — viable only if she'll run it hands-on in year one.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$101K–$148K (2026 FDD)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val good">Recurring</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val good">2.8–4.8 yrs</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Royalty</span><span class="ls-stat-val">6% + 2% brand fund</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">~27 U.S. units (2026 FDD); 46+ incl. Canada</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: protected — confirm exact scope directly with the franchisor</span><span class="ls-tag recur">Scheduled repeat demand</span><span class="ls-tag warn">Owner-operator — not part-time</span><span class="ls-tag warn">Verify Austin territory availability</span></div>
+  <div class="ls-link"><a href="https://meninkiltsfranchising.com/" target="_blank" rel="noopener">&rarr; Men In Kilts Window Cleaning franchise information</a></div>
+  <div class="fn-note"><b>FN Note for Nova Guide</b>Unit-count discrepancy: Franzy (2026 FDD) shows 27 U.S. units vs. Entrepreneur's 46–47 (likely incl. Canada) — ask about U.S. closures. Entrepreneur listings conflict on exclusive territory (Yes vs. No), so the confirm-directly default is used. Entrepreneur lists it as not runnable part-time → fails her semi-absentee preference; kept on the list as the only capital-realistic option.</div>
+</div>
+<div class="ls-card">
+  <div class="rank-bar"><span class="rank-num">RANK 2</span><span class="rank-note">Recurring memberships with a mid-range public payback</span></div>
+  <div class="sat moderate"><b>Moderate saturation risk</b><span>A newer, fast-growing category with many independent med spas, but repeat members drive revenue.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Prime IV Hydration &amp; Wellness</div><span class="ls-cat ls-health">Health, Wellness &amp; Fitness</span></div>
+    <p class="ls-why"><strong>B2C · Membership IV therapy.</strong> IV hydration, vitamin injections and NAD+ therapy in a spa-style clinic, built around monthly memberships. No Georgetown or Austin clinic turned up in public searches, which could make you an early entrant in a health-focused market. Watch for: services are medically guided, and in 2023 the franchisor settled with Washington State regulators over collecting franchise fees before openings — ask how fee timing works today.</p><p class="ls-why" style="margin-top:7px;"><strong style="color:#452e80;">Why it fits Syreeta:</strong> Closest membership-wellness alternative to Restore (which is saturated) with no Georgetown/Austin presence found. Capital requirements are well above her current profile.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$191K–$632K (2025 FDD)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val good">Recurring (membership)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val ">4.9–6.9 yrs</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Royalty</span><span class="ls-stat-val">7% + 1% ad fund</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">215+ open locations</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: protected — confirm exact scope directly with the franchisor</span><span class="ls-tag recur">Membership revenue</span><span class="ls-tag ">Manager-led model: confirm with franchisor</span><span class="ls-tag warn">Verify Georgetown / Austin availability</span></div>
+  <div class="ls-link"><a href="https://franchising.primeivhydration.com/learn-more-v2" target="_blank" rel="noopener">&rarr; Prime IV Hydration &amp; Wellness franchise information</a></div>
+  <div class="fn-note"><b>FN Note for Nova Guide</b>Washington DFI consent order (S-23-3663-23-CO01): franchise fees collected before openings in violation of registration conditions; settled, investigative costs paid. Not disqualifying, but raise at validation. Austin presence not confirmed absent — only no results found.</div>
+</div>
+<div class="ls-card">
+  <div class="rank-bar"><span class="rank-num">RANK 3</span><span class="rank-note">Absentee ownership allowed; Austin named a target market</span></div>
+  <div class="sat high"><b>High saturation risk</b><span>Residential cleaning is mature and crowded — several national brands already serve Georgetown.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Home Clean Heroes</div><span class="ls-cat ls-home">Home Services</span></div>
+    <p class="ls-why"><strong>B2C · Recurring residential cleaning.</strong> Recurring home cleaning (weekly, bi-weekly, monthly) with a portion of each cleaning supporting first responders. It allows absentee ownership, and the brand has named Austin a target market with no Austin location found yet. Watch for: cleaning is one of the most crowded categories in your area, and public owner-earnings estimates are modest relative to cost.</p><p class="ls-why" style="margin-top:7px;"><strong style="color:#452e80;">Why it fits Syreeta:</strong> Only home-services system with documented absentee ownership. Category is heavily covered in Georgetown (TCA, Two Maids, The Maids, MaidPro) — High risk is earned.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$113K–$196K (2024 FDD)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val good">Recurring</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val ">4.6–6.6 yrs</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Royalty</span><span class="ls-stat-val">6%</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">16–21 units (emerging)</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: protected — confirm exact scope directly with the franchisor</span><span class="ls-tag recur">Weekly / bi-weekly service</span><span class="ls-tag sba">Absentee ownership allowed ✓</span><span class="ls-tag warn">Verify Austin availability</span></div>
+  <div class="ls-link"><a href="https://homecleanheroesfranchise.com/" target="_blank" rel="noopener">&rarr; Home Clean Heroes franchise information</a></div>
+  <div class="fn-note"><b>FN Note for Nova Guide</b>High saturation risk: Georgetown already served by The Cleaning Authority (Round Rock), Two Maids (Round Rock), The Maids (NW Austin) and MaidPro (North Austin territory awarded 2025). VettedBiz owner-earnings estimate $33K–$43K/yr.</div>
+</div>
+<div class="ls-card">
+  <div class="rank-bar"><span class="rank-num">RANK 4</span><span class="rank-note">Established membership model; Georgetown not yet served by this brand</span></div>
+  <div class="sat high"><b>High saturation risk</b><span>Massage is a mature, habit-driven category, and a competing massage franchise already operates in Georgetown.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Elements Massage</div><span class="ls-cat ls-health">Health, Wellness &amp; Fitness</span></div>
+    <p class="ls-why"><strong>B2C · Membership massage.</strong> Therapeutic massage studios built on a month-to-month wellness membership. The nearest Elements studio found is in Round Rock, leaving Georgetown a possible open territory. Watch for: the system's unit count has been flat to slightly down over three years, and a studio build-out is a large upfront cost.</p><p class="ls-why" style="margin-top:7px;"><strong style="color:#452e80;">Why it fits Syreeta:</strong> Proven membership model in her chosen sector; Georgetown appears open for this brand. Flat unit growth and investment far above her capital.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$516K–$730K (2025 FDD)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val good">Recurring (membership)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val ">5.0–7.0 yrs</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Royalty</span><span class="ls-stat-val">6%</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">~241 units (−1% over 3 yrs)</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: protected — confirm exact scope directly with the franchisor</span><span class="ls-tag recur">Monthly membership</span><span class="ls-tag ">Manager-led model: confirm with franchisor</span><span class="ls-tag warn">Flat unit growth — ask why</span></div>
+  <div class="ls-link"><a href="https://www.elementsfranchise.com" target="_blank" rel="noopener">&rarr; Elements Massage franchise information</a></div>
+  <div class="fn-note"><b>FN Note for Nova Guide</b>Flat/declining unit growth (Entrepreneur: 241 units, −1% over 3 years; FranchisePayback −2%). Hand &amp; Stone already in Georgetown. Ask franchisor about closures and transfers.</div>
+</div>
+<div class="ls-card">
+  <div class="rank-bar"><span class="rank-num">RANK 5</span><span class="rank-note">Fast-growing brand; Georgetown not yet served</span></div>
+  <div class="sat high"><b>High saturation risk</b><span>Same mature, habit-driven massage category, with established competitors nearby.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">The NOW Massage</div><span class="ls-cat ls-health">Health, Wellness &amp; Fitness</span></div>
+    <p class="ls-why"><strong>B2C · Membership boutique massage.</strong> Design-forward massage boutiques with member pricing and a short menu of signature services. Austin has one location (South Lamar), and none turned up in Georgetown. Watch for: it's among the most expensive systems on your list to open, and the franchise fee alone runs $60K–$150K.</p><p class="ls-why" style="margin-top:7px;"><strong style="color:#452e80;">Why it fits Syreeta:</strong> Strong growth (81 → 96 units) in her sector with Georgetown open for this brand. Investment is far above her profile; long-horizon only.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$486K–$855K (2026 FDD)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val good">Recurring (membership)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val warn">6.3–8.3 yrs</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Royalty</span><span class="ls-stat-val">6%</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">96 units (92 franchised)</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: protected — confirm exact scope directly with the franchisor</span><span class="ls-tag recur">Member pricing</span><span class="ls-tag ">Manager-led model: confirm with franchisor</span><span class="ls-tag warn">High cost to open</span></div>
+  <div class="ls-link"><a href="https://franchising.thenowmassage.com/research/our-network/" target="_blank" rel="noopener">&rarr; The NOW Massage franchise information</a></div>
+  <div class="fn-note"><b>FN Note for Nova Guide</b>Payback (6.3–8.3 yrs) materially longer than Elements in the same category. Franchise fee range $60K–$150K per 2026 FDD (Franzy).</div>
+</div>
+<div class="ls-card">
+  <div class="rank-bar"><span class="rank-num">RANK 6</span><span class="rank-note">Closest match to the recovery-studio model you're interested in</span></div>
+  <div class="sat moderate"><b>Moderate saturation risk</b><span>Sauna studios are a newer category, but infrared workouts are spreading fast in your area.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Perspire Sauna Studio</div><span class="ls-cat ls-health">Health, Wellness &amp; Fitness</span></div>
+    <p class="ls-why"><strong>B2C · Membership infrared sauna &amp; recovery.</strong> Private infrared sauna and red-light therapy suites sold through memberships — the closest match on this list to the recovery-studio model you're interested in. Austin has several Perspire studios, but none turned up in Georgetown. Watch for: public payback estimates for this brand are the longest on your list (roughly 10–12 years), and opening costs have risen in recent disclosures.</p><p class="ls-why" style="margin-top:7px;"><strong style="color:#452e80;">Why it fits Syreeta:</strong> Directly answers her stated interest in recovery studios (Restore is saturated). Weakest economics on the list — kept for transparency.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$566K–$990K (2025 FDD)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val good">Recurring (membership)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val warn">9.7–11.7 yrs</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Royalty</span><span class="ls-stat-val">6–7% (varies by FDD year)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">72 locations (2025 FDD)</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: protected — confirm exact scope directly with the franchisor</span><span class="ls-tag recur">Membership revenue</span><span class="ls-tag warn">Longest payback on list</span><span class="ls-tag warn">Verify Georgetown availability</span></div>
+  <div class="ls-link"><a href="https://www.franchise.org/?p=6356" target="_blank" rel="noopener">&rarr; Perspire Sauna Studio franchise information</a></div>
+  <div class="fn-note"><b>FN Note for Nova Guide</b>Payback 9.7–11.7 yrs (VettedBiz) is roughly double the category peers here. Investment range has climbed across FDD years ($435K–$882K in 2024 → $566K–$990K in 2025 → up to $1.15M in 2026). HOTWORX (infrared workouts) opening in Georgetown adds adjacent competition. No official franchise microsite surfaced — IFA directory link used.</div>
+</div></div>
+</section>
+
+<footer><p>Franchise Nova &middot; A BLK GRVTY Initiative &middot; Internal intake analysis for Syreeta Rios &middot; Prepared November 2026. Public information only — no FDDs reviewed. Payback estimates from VettedBiz unless noted.</p></footer>
+</div>
+
+<script>
+(function(){
+document.querySelectorAll('.score-ring[data-score]').forEach(function(r){var v=parseFloat(r.getAttribute('data-score'))||0;r.style.setProperty('--pct',Math.max(0,Math.min(100,v)));});
+document.querySelectorAll('.bar i[data-score]').forEach(function(b){var s=parseFloat(b.getAttribute('data-score'))||0,m=parseFloat(b.getAttribute('data-max'))||1;b.style.width=Math.round(s/m*100)+'%';});
+document.querySelectorAll('.lift-pills[data-lift]').forEach(function(p){var w=(p.getAttribute('data-lift')||'').trim().toLowerCase();p.querySelectorAll('.pill').forEach(function(pl){if(pl.textContent.trim().toLowerCase()===w)pl.classList.add('on');});});
+var badge=document.querySelector('.badge b');if(badge){if(document.body.classList.contains('cls-supernova'))badge.textContent='SUPER';else if(document.body.classList.contains('cls-nebula'))badge.textContent='NEBULA';else badge.textContent='NOVA';}
+var mx=document.querySelector('.matrix[data-readiness]');if(mx){var col={emerging:0,developing:1,strong:2}[(mx.getAttribute('data-readiness')||'').trim().toLowerCase()];var row={high:0,moderate:1,low:2}[(mx.getAttribute('data-lift')||'').trim().toLowerCase()];if(col!=null&&row!=null){var c=mx.querySelectorAll('.cell')[row*3+col];if(c){c.classList.add('here');var d=document.createElement('span');d.className='dot';c.appendChild(d);}}}
+})();
+</script>
+</body></html>
