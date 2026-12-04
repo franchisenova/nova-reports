@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franchise Nova — Nuvie Ewharekuko · Systems Worth Exploring</title><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Lato',sans-serif;background:#e8eaf0;color:#15131f;line-height:1.6;padding:40px 20px;-webkit-font-smoothing:antialiased;}
+.doc{max-width:880px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 32px rgba(0,0,0,0.12);}
+.header{background:linear-gradient(135deg,#05040a,#0d0a1c,#161033);padding:34px 44px 28px;position:relative;overflow:hidden;border-top:4px solid #00aeef;}
+.header::before{content:'';position:absolute;top:-80px;right:-80px;width:360px;height:360px;background:radial-gradient(circle,rgba(102,76,169,0.38) 0%,transparent 65%);pointer-events:none;}
+.header::after{content:'';position:absolute;bottom:-60px;left:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(0,174,239,0.2) 0%,transparent 65%);pointer-events:none;}
+.h-logo{font-family:'Montserrat',sans-serif;font-weight:900;font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,0.38);margin-bottom:14px;}
+.h-eye{font-family:'Montserrat',sans-serif;font-weight:700;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#00aeef;margin-bottom:8px;}
+.h-name{font-family:'Montserrat',sans-serif;font-weight:900;font-size:32px;color:#fff;margin-bottom:8px;line-height:1.1;}
+.h-meta{font-size:13px;color:#b0aed0;position:relative;z-index:1;} .h-meta strong{color:#e1e3ee;}
+.section{padding:24px 44px;border-bottom:1px solid #e8eaf0;}
+.sec-label{font-family:'Montserrat',sans-serif;font-weight:800;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#452e80;margin-bottom:16px;}
+.landscape-intro{font-size:13px;color:#555;line-height:1.6;margin-bottom:10px;padding:12px 16px;background:#f5f5fa;border-left:3px solid #00aeef;border-radius:0 7px 7px 0;}
+.landscape-note{font-size:11px;color:#999;font-style:italic;margin-top:12px;}
+.disclaimer{background:#f5f5fa;border-top:1px solid #e8eaf0;padding:18px 44px;}
+.disclaimer p{font-size:11.5px;color:#888;line-height:1.7;} .disclaimer strong{color:#555;}
+.doc-footer{background:#0d0a1c;padding:14px 44px;} .footer-main{font-size:11.5px;color:#9a98b4;line-height:1.6;}
+@media print{body{background:#fff;padding:0;}.doc{box-shadow:none;border-radius:0;}.header,.rank-bar,.sat,.ls-card-bottom,.doc-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+@media (max-width:640px){.section{padding:18px 20px;}.header{padding:24px 20px;}.disclaimer{padding:16px 20px;}.doc-footer{padding:14px 20px;}}
+
+.ls-grid{display:flex;flex-direction:column;gap:14px;}
+.ls-card{border:1px solid #e8eaf0;border-radius:9px;overflow:hidden;background:#fafafa;}
+.rank-bar{background:#282560;padding:6px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.rank-bar.r1{background:#452e80;}
+.rank-num{font-family:'Montserrat',sans-serif;font-weight:900;font-size:11px;color:#fff;white-space:nowrap;}
+.rank-note{font-size:10.5px;color:rgba(255,255,255,0.72);text-align:right;}
+.sat{display:flex;align-items:center;gap:10px;padding:7px 18px;font-size:11.5px;border-bottom:1px solid #e8eaf0;}
+.sat b{font-family:'Montserrat',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+.sat.low{background:#eaf6ef;color:#1a5c3a;} .sat.low b{background:#1a7a4a;color:#fff;}
+.sat.moderate{background:#fdf5e6;color:#7a4800;} .sat.moderate b{background:#b86e00;color:#fff;}
+.sat.high{background:#fff0f4;color:#8a3554;} .sat.high b{background:#b1456b;color:#fff;}
+.ls-card-top{padding:13px 16px 11px;border-bottom:1px solid #e8eaf0;}
+.ls-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;}
+.ls-name{font-family:'Montserrat',sans-serif;font-weight:800;font-size:13.5px;color:#15131f;}
+.ls-cat{font-family:'Montserrat',sans-serif;font-weight:700;font-size:8px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;}
+.ls-health{background:rgba(69,46,128,0.1);color:#452e80;}
+.ls-edu{background:rgba(184,110,0,0.12);color:#7a4800;}
+.ls-home{background:rgba(0,174,239,0.1);color:#00709a;}
+.ls-hosp{background:rgba(26,122,74,0.1);color:#1a7a4a;}
+.ls-why{font-size:12.5px;color:#444;line-height:1.55;margin:0;}
+.ls-card-bottom{padding:10px 16px;background:#f0eefa;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;}
+.ls-stat{display:flex;flex-direction:column;gap:2px;}
+.ls-stat-label{font-family:'Montserrat',sans-serif;font-weight:700;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#888;}
+.ls-stat-val{font-size:12px;color:#15131f;font-weight:700;line-height:1.3;}
+.ls-stat-val.good{color:#1a7a4a;} .ls-stat-val.warn{color:#b86e00;} .ls-stat-val.note{color:#452e80;}
+.ls-tags{padding:9px 16px 6px;display:flex;flex-wrap:wrap;gap:6px;}
+.ls-tag{font-size:10.5px;color:#555;background:#eeedf8;border-radius:5px;padding:3px 9px;font-family:'Montserrat',sans-serif;font-weight:700;}
+.ls-tag.sba{color:#1a7a4a;background:#eaf6ef;} .ls-tag.geo{color:#00709a;background:#e8f7fd;}
+.ls-tag.recur{color:#452e80;background:#ede9fa;} .ls-tag.warn{color:#b86e00;background:#fdf5e6;}
+.ls-link{padding:4px 16px 12px;font-size:12px;} .ls-link a{color:#452e80;font-weight:700;text-decoration:none;} .ls-link a:hover{text-decoration:underline;}
+.fn-note{margin:0 16px 14px;padding:10px 13px;background:#fff;border:1px dashed #b1456b;border-radius:7px;font-size:11.5px;color:#5a3344;}
+.fn-note b{font-family:'Montserrat',sans-serif;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#b1456b;margin-right:4px;}
+.acq-card .rank-bar{background:#1a1340;}
+.acq-src{font-size:11px;color:#777;}
+.where{background:#f5f5fa;border:1px solid #e8eaf0;border-radius:9px;padding:14px 18px;font-size:12.5px;color:#444;}
+.where ul{margin:6px 0 0;padding-left:18px;} .where li{margin-bottom:4px;}
+@media (max-width:640px){.ls-card-bottom{grid-template-columns:1fr 1fr;}}
+
+.gloss{font-size:12.5px;color:#444;line-height:1.6;background:#f5f5fa;border-left:3px solid #00aeef;border-radius:0 7px 7px 0;padding:14px 18px;margin-top:12px;}
+.gloss p{margin:0 0 9px;} .gloss p:last-child{margin:0;}
+.gloss strong{color:#15131f;}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;font-weight:700;}
+.lg.low{color:#1a7a4a;} .lg.moderate{color:#b86e00;} .lg.high{color:#b1456b;}
+</style></head>
+<body><div class="doc">
+<header class="header">
+<div class="h-logo">BLK GRVTY &nbsp;/&nbsp; FRANCHISE NOVA</div>
+<div class="h-eye">Prepared for Your Review</div>
+<h1 class="h-name">Nuvie Ewharekuko</h1>
+<p class="h-meta"><strong>Education &amp; Childcare · Hospitality</strong> &nbsp;·&nbsp; Target: Washington, DC (DC · MD) &nbsp;·&nbsp; 3+ Units</p>
+</header>
+<div class="section"><div class="sec-label">About This List</div>
+<p class="landscape-intro">Based on the sectors you selected and your target geography, we put together a starting list of franchise systems worth exploring as you continue your journey with Franchise Nova. These systems were identified from publicly available information — territory availability, revenue model, ownership structure, cost, and fit with your goals.<br><br>This is a starting point for your own research and conversation with your Nova Guide — not a formal recommendation. Any system you want to explore further will go through Franchise Nova's full FDD analysis before any decisions are made.</p>
+
+<div class="gloss">
+  <p><strong>Est. Investment</strong> = total cost to open one location (franchise fee + build-out + equipment + working capital) — not what you earn.</p>
+  <p><strong>B2C</strong> = your customers are individual consumers. <strong>B2B</strong> = your customers are other businesses.</p>
+  <p><strong>Territory Protection</strong> — Most franchise agreements grant a 'protected' or 'exclusive' territory. In plain terms: this stops the franchisor from opening another location of the same brand near you. It does not stop a different brand, or an independent business, from opening nearby — no franchise agreement can do that. Some agreements also carve out exceptions even within your territory (online sales, national accounts, other brands under the same parent company). We've noted what's publicly known for each system below; always confirm the exact terms with the franchisor.</p>
+  <p><strong>Market Saturation</strong> — A measure of how crowded a market already is, and how much of the local customer base a new location would need to capture just to break even. It matters most for businesses people visit out of habit or convenience — too many similar options nearby make it hard for any one location to stand out. It matters far less for businesses where customers are referred through an event, like an insurance claim after storm damage.</p>
+  <p class="legend-row"><span class="lg low">&#9679; Low — demand isn't driven by nearby competition</span><span class="lg moderate">&#9679; Moderate — some competitive pressure, but manageable</span><span class="lg high">&#9679; High — a crowded, competitive category; go in with eyes open</span></p>
+  <p><strong>Revenue Type</strong> — Whether a location earns from the same customers coming back (recurring) or from a steady stream of new, one-time jobs (one-time/project). Recurring sounds better on paper, but it isn't automatically the safer bet — it often comes with more upfront equipment and real estate, which takes longer to earn back.</p>
+  <p><strong>Payback Period</strong> — How long it typically takes an owner to earn back their total investment, based on public estimates from each system's own disclosed costs and earnings. This is different from break-even, which is when a location starts turning a monthly profit — a location can be profitable month-to-month within a year and still take five more years to pay back what it cost to open. We've included public payback estimates below because they're one of the clearest ways to compare systems apples-to-apples.</p>
+</div>
+
+<p class="landscape-note">⚑ Public information only — no FDDs reviewed. Territory availability must be confirmed directly with each franchisor before proceeding.</p>
+</div>
+<div class="section"><div class="sec-label">Systems Worth Exploring — Ranked by Fit</div><div class="ls-grid">
+<div class="ls-card">
+  <div class="rank-bar r1"><span class="rank-num">RANK 1</span><span class="rank-note">Lowest cost and fastest public payback in your sectors</span></div>
+  <div class="sat moderate"><b>Moderate saturation risk</b><span>Tutoring is fragmented with many independents, but in-home service isn't tied to a storefront location.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Tutor Doctor</div><span class="ls-cat ls-edu">Education &amp; Childcare</span></div>
+    <p class="ls-why"><strong>B2C · Recurring in-home &amp; online tutoring.</strong> One-to-one tutoring delivered in students' homes and online, run from a home office with no storefront. It's the lowest-cost education system on your list, with the fastest public payback estimate, and exclusive territories are available. Watch for: owners typically act as the education consultant who meets families, so it's hands-on early — it fits if you'll stay involved while you hire.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$94K–$139K</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val good">Recurring</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val good">2–4 yrs (SharpSheets est.)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Territory</span><span class="ls-stat-val">Exclusive available</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">~734 units worldwide</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: exclusive per public listings — confirm exact scope</span><span class="ls-tag recur">Ongoing tutoring packages</span><span class="ls-tag geo">Home-based — no storefront</span><span class="ls-tag warn">Verify DC territory availability</span></div>
+  <div class="ls-link"><a href="https://www.tutordoctoropportunity.com" target="_blank" rel="noopener">&rarr; Tutor Doctor franchise information</a></div>
+  
+</div>
+<div class="ls-card">
+  <div class="rank-bar"><span class="rank-num">RANK 2</span><span class="rank-note">Established center model with a resale available nearby</span></div>
+  <div class="sat moderate"><b>Moderate saturation risk</b><span>DC tutoring is competitive, but demand follows school calendars and test cycles more than storefront density.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Huntington Learning Center</div><span class="ls-cat ls-edu">Education &amp; Childcare</span></div>
+    <p class="ls-why"><strong>B2C · Recurring tutoring &amp; test prep.</strong> Center-based K–12 tutoring and test prep with in-center, online and hybrid options. Huntington has two centers in Northwest DC, so Northeast DC is a possible opening to confirm — and an existing Huntington center in Bethesda is currently listed for sale (see below). Watch for: the system's U.S. unit count has declined over the last few years — ask why owners have left.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$159K–$298K (2025 FDD)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val good">Recurring</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val ">3.8–5.8 yrs</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Liquid Capital Required</span><span class="ls-stat-val">~$110K</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">~235–253 units (declining)</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: exclusive per public listings — confirm exact scope</span><span class="ls-tag recur">Recurring programs</span><span class="ls-tag sba">Resale available nearby</span><span class="ls-tag warn">Verify NE DC availability</span></div>
+  <div class="ls-link"><a href="https://franchise.org/?p=6723" target="_blank" rel="noopener">&rarr; Huntington Learning Center franchise information</a></div>
+  
+</div>
+<div class="ls-card">
+  <div class="rank-bar"><span class="rank-num">RANK 3</span><span class="rank-note">Strongest per-unit earnings in your sectors; phase-two option</span></div>
+  <div class="sat moderate"><b>Moderate saturation risk</b><span>Families choose childcare close to home, but enrollment depends on licensed capacity more than brand count.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Kiddie Academy</div><span class="ls-cat ls-edu">Education &amp; Childcare</span></div>
+    <p class="ls-why"><strong>B2C · Recurring childcare tuition.</strong> Educational childcare for children from 6 weeks to 12 years, paid through weekly or monthly tuition, with an owner working alongside an Academy Director. DC has two Kiddie Academies in the West End; none turned up in Northeast DC. Watch for: the franchisor's stated requirements ($750K net worth, $250K cash) are above where you are today, so this is a phase-two or partnership option.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$405K–$915K (leased site)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val good">Recurring (tuition)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val ">4.4–6.4 yrs</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">SBA Default Rate</span><span class="ls-stat-val">1.5%</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">355 units (2025)</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: protected — confirm exact scope directly with the franchisor</span><span class="ls-tag recur">Recurring tuition</span><span class="ls-tag ">Owner + Academy Director model</span><span class="ls-tag warn">Above current capital profile</span></div>
+  <div class="ls-link"><a href="https://franchising.kiddieacademy.com" target="_blank" rel="noopener">&rarr; Kiddie Academy franchise information</a></div>
+  
+</div>
+<div class="ls-card">
+  <div class="rank-bar"><span class="rank-num">RANK 4</span><span class="rank-note">Low cost to start; first-mover inside the District</span></div>
+  <div class="sat moderate"><b>Moderate saturation risk</b><span>Kids' enrichment is fragmented, but much of the demand comes through school and community partnerships.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Snapology</div><span class="ls-cat ls-edu">Education &amp; Childcare</span></div>
+    <p class="ls-why"><strong>B2C · STEAM enrichment programs.</strong> LEGO-brick and robotics STEAM programs delivered at schools, preschools and community sites, with the option to add a center later. DC-area Snapology locations are in the Maryland and Virginia suburbs — none found inside the District. Watch for: the public payback estimate is long, and sources disagree on unit counts — ask for current owner revenue in the FDD.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$75K–$106K (mobile, 2026 FDD)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val good">Recurring (classes) + one-time (parties, camps)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val warn">6.8–8.8 yrs</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Royalty</span><span class="ls-stat-val">7% + 1% ad fund</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">129–141 units (varies by source)</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: protected — confirm exact scope directly with the franchisor</span><span class="ls-tag recur">School &amp; community contracts</span><span class="ls-tag geo">Home-based / mobile</span><span class="ls-tag warn">Verify DC availability</span></div>
+  <div class="ls-link"><a href="https://www.snapology.com/franchise/processold" target="_blank" rel="noopener">&rarr; Snapology franchise information</a></div>
+  
+</div>
+<div class="ls-card">
+  <div class="rank-bar"><span class="rank-num">RANK 5</span><span class="rank-note">Hospitality path — investor or development partnership</span></div>
+  <div class="sat moderate"><b>Moderate saturation risk</b><span>Extended-stay is the busiest hotel segment right now, so new competing supply is the main risk.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">WoodSpring Suites</div><span class="ls-cat ls-hosp">Hospitality</span></div>
+    <p class="ls-why"><strong>B2C · Economy extended-stay hotel.</strong> Economy extended-stay hotels with kitchenettes and weekly rates, franchised by Choice Hotels. An existing WoodSpring in Greenbelt, MD already serves the Northeast DC corridor. Watch for: at $8M+ to build, this is an investor or development-partner path rather than a first location, and no public payback estimate exists.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$8.46M–$11.24M (2024 FDD)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val ">One-time stays (weekly)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val ">Not publicly available</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Royalty</span><span class="ls-stat-val">6%</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">212 franchised hotels (2023)</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: protected — confirm exact scope directly with the franchisor</span><span class="ls-tag ">Weekly-stay demand</span><span class="ls-tag warn">Investor / partner path</span><span class="ls-tag warn">Greenbelt, MD location nearby</span></div>
+  <div class="ls-link"><a href="https://www.choicehotelsdevelopment.com/woodspring" target="_blank" rel="noopener">&rarr; WoodSpring Suites franchise information</a></div>
+  
+</div>
+<div class="ls-card">
+  <div class="rank-bar"><span class="rank-num">RANK 6</span><span class="rank-note">Newer midscale brand aimed at top metro markets</span></div>
+  <div class="sat moderate"><b>Moderate saturation risk</b><span>Same extended-stay segment — strong demand, but a lot of new supply being built.</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Everhome Suites</div><span class="ls-cat ls-hosp">Hospitality</span></div>
+    <p class="ls-why"><strong>B2C · Midscale extended-stay hotel.</strong> Choice Hotels' newer midscale extended-stay brand, aimed at the country's largest metro markets. Choice opened its 600th extended-stay hotel in 2026, and Everhome is the brand's growth vehicle in that segment. Watch for: at $12.7M–$16.2M, this only makes sense as a minority investment alongside an experienced hotel developer, and payback data isn't public.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Est. Total Investment / Unit (cost to open — not earnings)</span><span class="ls-stat-val note">$12.7M–$16.2M (2024 FDD)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Type</span><span class="ls-stat-val ">One-time stays (weekly)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Payback Period (public est.)</span><span class="ls-stat-val ">Not publicly available</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Franchise Fee Structure</span><span class="ls-stat-val">Bundled 9% of room revenue</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">System Size</span><span class="ls-stat-val">Newer brand (launched 2020)</span></div>
+  </div>
+  <div class="ls-tags"><span class="ls-tag ">Territory: protected — confirm exact scope directly with the franchisor</span><span class="ls-tag ">Business &amp; long-stay travel</span><span class="ls-tag warn">Investor / partner path</span></div>
+  <div class="ls-link"><a href="https://www.choicehotelsdevelopment.com" target="_blank" rel="noopener">&rarr; Everhome Suites franchise information</a></div>
+  
+</div></div></div>
+<div class="section"><div class="sec-label">Existing Businesses for Sale</div>
+<p class="landscape-intro">Because you're open to buying an existing business, we also looked for education and childcare businesses currently listed for sale in the DC area. Buying an established business can mean customers and staff on day one — but every listing below needs full due diligence. <strong>Listings change daily; confirm each one is still available.</strong></p>
+<div class="ls-grid">
+<div class="ls-card acq-card">
+  <div class="rank-bar"><span class="rank-num">OPPORTUNITY 1</span><span class="rank-note">Franchise resale · Verify current status — listings change daily</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Huntington Learning Center (franchise resale)</div><span class="ls-cat ls-edu">Education &amp; Childcare</span></div>
+    <p class="ls-why"><strong>B2C · Recurring tutoring.</strong> An established Huntington tutoring center in downtown Bethesda listed with multiple revenue streams. At this asking price it could be a lower-cost way into a running education business than opening new. Confirm transfer fees and franchisor approval.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Location</span><span class="ls-stat-val">Bethesda, MD</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Asking Price (listed)</span><span class="ls-stat-val note">$90,000</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Model</span><span class="ls-stat-val good">Recurring</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Years Operating</span><span class="ls-stat-val">Not stated (described as established)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Type</span><span class="ls-stat-val">Franchise resale</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Source</span><span class="ls-stat-val">BizBuySell</span></div>
+  </div>
+  <div class="ls-link"><a href="https://www.bizbuysell.com/maryland/washington-dc-metro-area/other-education-and-children-businesses-for-sale" target="_blank" rel="noopener">&rarr; View listing on BizBuySell</a></div>
+  
+</div>
+<div class="ls-card acq-card">
+  <div class="rank-bar"><span class="rank-num">OPPORTUNITY 2</span><span class="rank-note">Franchise resale · Verify current status — listings change daily</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Mathnasium Learning Center (franchise resale)</div><span class="ls-cat ls-edu">Education &amp; Childcare</span></div>
+    <p class="ls-why"><strong>B2C · Recurring math tutoring.</strong> An existing Mathnasium center for sale in Prince George's County. Mathnasium runs on monthly memberships, and buying a center already open avoids build-out. Confirm the center's student count and the franchisor's transfer terms.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Location</span><span class="ls-stat-val">Prince George's County, MD</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Asking Price (listed)</span><span class="ls-stat-val note">$120,000</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Model</span><span class="ls-stat-val good">Recurring (membership)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Years Operating</span><span class="ls-stat-val">Not stated</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Type</span><span class="ls-stat-val">Franchise resale</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Source</span><span class="ls-stat-val">BizBuySell</span></div>
+  </div>
+  <div class="ls-link"><a href="https://www.bizbuysell.com/maryland/washington-dc-metro-area/other-education-and-children-businesses-for-sale" target="_blank" rel="noopener">&rarr; View listing on BizBuySell</a></div>
+  
+</div>
+<div class="ls-card acq-card">
+  <div class="rank-bar"><span class="rank-num">OPPORTUNITY 3</span><span class="rank-note">Independent · Verify current status — listings change daily</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Early Learning Center with license expansion</div><span class="ls-cat ls-edu">Education &amp; Childcare</span></div>
+    <p class="ls-why"><strong>B2C · Recurring childcare tuition.</strong> A well-established childcare and preschool center for ages 6 weeks to 5 years, with an expanded license. It's listed with $300K in cash flow, which is in the range of your profit goal from a single site — but the price would require partners or significant financing.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Location</span><span class="ls-stat-val">Montgomery County, MD</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Asking Price (listed)</span><span class="ls-stat-val note">$2,500,000 (cash flow $300,000)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Model</span><span class="ls-stat-val good">Recurring (tuition)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Years Operating</span><span class="ls-stat-val">Not stated (described as well-established)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Type</span><span class="ls-stat-val">Independent business</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Source</span><span class="ls-stat-val">BizBuySell</span></div>
+  </div>
+  <div class="ls-link"><a href="https://www.bizbuysell.com/maryland/washington-dc-metro-area/other-education-and-children-businesses-for-sale" target="_blank" rel="noopener">&rarr; View listing on BizBuySell</a></div>
+  
+</div>
+<div class="ls-card acq-card">
+  <div class="rank-bar"><span class="rank-num">OPPORTUNITY 4</span><span class="rank-note">Franchise resale · asset sale · Verify current status — listings change daily</span></div>
+  <div class="ls-card-top">
+    <div class="ls-card-header"><div class="ls-name">Tippi Toes kids' dance (3 franchise territories)</div><span class="ls-cat ls-edu">Education &amp; Childcare</span></div>
+    <p class="ls-why"><strong>B2C · Recurring kids' enrichment classes.</strong> Three Tippi Toes children's dance territories, sold together or separately, run as mobile classes. A low-cost way to own multiple territories at once. Confirm current enrollment, school partnerships and transfer terms.</p>
+  </div>
+  <div class="ls-card-bottom">
+    <div class="ls-stat"><span class="ls-stat-label">Location</span><span class="ls-stat-val">Montgomery Village, MD</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Asking Price (listed)</span><span class="ls-stat-val note">$59,000 (asset sale)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Revenue Model</span><span class="ls-stat-val good">Recurring (classes)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Years Operating</span><span class="ls-stat-val">Not stated</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Type</span><span class="ls-stat-val">Franchise resale (asset sale)</span></div>
+    <div class="ls-stat"><span class="ls-stat-label">Source</span><span class="ls-stat-val">BizBuySell</span></div>
+  </div>
+  <div class="ls-link"><a href="https://www.bizbuysell.com/maryland/washington-dc-metro-area/other-education-and-children-businesses-for-sale" target="_blank" rel="noopener">&rarr; View listing on BizBuySell</a></div>
+  
+</div></div>
+<div style="margin-top:14px;">
+<div class="where"><strong>Where to Search</strong> — listings change daily; check these platforms directly for new opportunities in your target area:
+<ul>
+<li><a href="https://www.bizbuysell.com" target="_blank" rel="noopener">BizBuySell</a> — largest marketplace; filter by Education &amp; Children and by DC / Maryland</li>
+<li><a href="https://www.bizquest.com" target="_blank" rel="noopener">BizQuest</a> — franchise resales and independent businesses</li>
+<li><a href="https://dealstream.com" target="_blank" rel="noopener">DealStream</a> — broker-listed deals, including larger childcare centers</li>
+<li><a href="https://www.loopnet.com" target="_blank" rel="noopener">LoopNet</a> — business-for-sale listings tied to commercial real estate</li>
+<li>Franchisor resale desks — ask each franchisor on your list whether any existing locations are for sale</li>
+</ul></div>
+</div></div>
+<div class="disclaimer"><p><strong>Important:</strong> This list is based on publicly available information only. Franchise Nova has not reviewed the Franchise Disclosure Document (FDD) for any of these systems on your behalf. Investment figures and payback periods are public estimates — actual costs and results vary by location and market. Territory availability must be confirmed directly with each franchisor before proceeding. Business-for-sale listings change daily and must be verified. This document is a starting point for your research and conversation with your Nova Guide, not a recommendation to invest in any specific franchise system or business. All investment decisions should be made after full FDD review, legal counsel, and financial due diligence.</p></div>
+<div class="doc-footer"><p class="footer-main">Franchise Nova &nbsp;·&nbsp; A BLK GRVTY Initiative &nbsp;·&nbsp; Prepared for Nuvie Ewharekuko &nbsp;·&nbsp; 2026</p></div>
+</div></body></html>
